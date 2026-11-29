@@ -1,0 +1,29 @@
+;;; Extra config: Helm chart template development
+
+;;; Usage: Append or require this file from init.el.
+
+;;; Contents:
+;;;
+;;;  - helm-ts-mode (local checkout in ~/dev/helm-ts-mode)
+;;;
+;;; helm-ts-mode only takes over files in a chart's templates/ directory
+;;; (next to a Chart.yaml) and *.gotmpl files. Every other .yaml file still
+;;; goes to yaml-ts-mode (and yaml-pro), because `helm-ts-mode-maybe' falls
+;;; back to the normal mode choice.
+;;;
+;;; First-time setup: M-x helm-ts-install-grammars
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;   helm-ts-mode
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package helm-ts-mode
+  :if (file-directory-p "~/dev/helm-ts-mode")
+  :load-path "~/dev/helm-ts-mode"
+  :commands (helm-ts-mode helm-ts-install-grammars)
+  ;; Same entries as `helm-ts-auto-mode-entries'; listed here so the
+  ;; package loads lazily, on the first matching file.
+  :mode (("/templates/.*\\.\\(?:ya?ml\\|tpl\\|txt\\)\\'" . helm-ts-mode-maybe)
+         ("\\.gotmpl\\'" . helm-ts-mode-maybe)))
