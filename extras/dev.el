@@ -168,11 +168,9 @@
 
 (use-package projectile
   :ensure t
-  :init
-  (projectile-mode +1)
-  :bind (:map projectile-mode-map
-              ("s-p" . projectile-command-map)
-              ("C-c p" . projectile-command-map)))
+  :config (projectile-mode +1)
+  :bind-keymap (("s-p" . projectile-command-map)
+		("C-c p" . projectile-command-map)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -212,10 +210,8 @@
 
 (use-package flycheck
   :ensure t
-  :config
-  (setq-default flycheck-disabled-checkers '(yaml-ruby))
-  :init
-  (global-flycheck-mode))
+  :config  (setq-default flycheck-disabled-checkers '(yaml-ruby))
+  :hook    (after-init . global-flycheck-mode))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
