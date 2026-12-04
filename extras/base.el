@@ -81,11 +81,12 @@
 
 (use-package embark
   :ensure t
-  :demand t
-  :after avy
-  :bind (("C-c a" . embark-act))        ; bind this to an easy key to hit
-  :init
-  ;; Add the option to run embark when using avy
+  :bind (("C-c a" . embark-act)))
+
+;; Add the option to run embark when using avy.
+;; After invoking avy-goto-char-timer, hit "." to run embark at the
+;; candidate you select.
+(with-eval-after-load 'avy
   (defun bedrock/avy-action-embark (pt)
     (unwind-protect
         (save-excursion
@@ -94,13 +95,12 @@
       (select-window
        (cdr (ring-ref avy-ring 0))))
     t)
-
-  ;; After invoking avy-goto-char-timer, hit "." to run embark at the next
-  ;; candidate you select
-  (setf (alist-get ?. avy-dispatch-alist) 'bedrock/avy-action-embark))
+  (setf (alist-get ?. avy-dispatch-alist) #'bedrock/avy-action-embark))
 
 (use-package embark-consult
-  :ensure t)
+  :ensure t
+  :after (embark consult)
+  :hook (embark-collect-mode . consult-preview-at-point-mode))
 
 ;;; Takes a buffer of search results, lets us edit that buffer, and then
 ;;; reflect those changes back into the files from the lines that they came from.
@@ -148,8 +148,7 @@
 ;; Marginalia: annotations for minibuffer
 (use-package marginalia
   :ensure t
-  :config
-  (marginalia-mode))
+  :hook (after-init . marginalia-mode))
 
 ;; Popup completion-at-point
 (use-package corfu
@@ -211,17 +210,16 @@
 ;; Eat: Emulate A Terminal
 (use-package eat
   :ensure t
-  :custom
-  (eat-term-name "xterm")
-  :config
-  (eat-eshell-mode)                     ; use Eat to handle term codes in program output
-  (eat-eshell-visual-command-mode))     ; commands like less will be handled by Eat
+  :custom (eat-term-name "xterm")
+  :hook ((eshell-load . eat-eshell-mode)                      ; use Eat to handle term codes in program output
+	 (eshell-load . eat-eshell-visual-command-mode)))     ; commands like less will be handled by Eat
 
 ;; Orderless: powerful completion style
 (use-package orderless
   :ensure t
-  :config
-  (setq completion-styles '(orderless)))
+  :demand t
+  :config (setq completion-styles '(orderless basic)
+		completion-category-overrides '((file (styles basic partial-completion)))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -238,9 +236,9 @@
 ;; auto-save current buffers when they lose focus
 (use-package super-save
   :ensure t
-  :config
-  (super-save-mode +1))
+  :hook (after-init . super-save-mode))
 
 ;; Search imenu across all open buffers — useful for finding defmethods,
 ;; defs, and other symbols without grepping.
 (keymap-set global-map "C-c i" #'consult-imenu-multi)
+

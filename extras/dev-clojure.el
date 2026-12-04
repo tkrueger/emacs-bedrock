@@ -48,13 +48,8 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; Force a fixed asdf java version for Cider/nREPL, regardless of what a
-;; given project's .tool-versions pins (which may reference a version that
-;; isn't installed locally, breaking `cider-jack-in').
-(setenv "ASDF_JAVA_VERSION" "temurin-25.0.1+8.0.LTS")
-
-(use-package cider
-  :ensure t)
+;; don't load it at startup, but load it when idling for a bit
+(run-with-idle-timer 2 nil (lambda () (require 'cider nil t)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

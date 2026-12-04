@@ -31,6 +31,9 @@
 (unless (getenv "COLORTERM")
   (setenv "COLORTERM" "truecolor"))
 
+;; make all require package defer loading by default, for faster startup
+(setq use-package-always-defer t)
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
 ;;;   Built-in customization framework
@@ -232,6 +235,7 @@ If the new path's directories does not exist, create them."
 
 (use-package solarized-theme
   :ensure t
+  :demand t
   :init
   (setq custom-safe-themes t)
   (setq solarized-use-less-bold t

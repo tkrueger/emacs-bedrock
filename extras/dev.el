@@ -149,12 +149,15 @@
   (eglot-extend-to-xref t)              ; activate Eglot in referenced non-project files
 
   :config
-  (fset #'jsonrpc--log-event #'ignore)  ; massive perf boost---don't log every event
+  (setq eglot-events-buffer-config '(:size 0 :format full))   ; disables the events buffer
+  
   ;; Sometimes you need to tell Eglot where to find the language server
   ;; (add-to-list 'eglot-server-programs
   ;;              '(haskell-mode . ("haskell-language-server-wrapper" "--lsp")))
   (setq-default eglot-workspace-configuration
-		'(:yaml (:format (:enable nil))))
+		'(:yaml (:format (:enable :json-false))))
+
+  :hook ((clojure-mode clojure-ts-mode) . eglot-ensure)
   )
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
