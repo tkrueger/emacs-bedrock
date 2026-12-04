@@ -368,6 +368,6 @@
 
 (use-package vterm
   :ensure t
-  :bind (("C-y" . vterm-yank)))
+  :bind (:map vterm-mode-map ("C-y" . vterm-yank)))
 
 ;;; dev.el ends here
