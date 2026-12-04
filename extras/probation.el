@@ -56,53 +56,57 @@ If point was already at that position, move point to beginning of line."
 ;;   :load-path ("~/dev/combobulate"))
 
 ;;;
-;;; helm-ts-mode
+;;; helm-ts-mode (old experiment)
 ;;;
+;;; Disabled: superseded by ~/dev/helm-ts-mode (see extras/dev-helm.el).
+;;; Its `define-derived-mode helm-ts-mode' created `helm-ts-mode-map' and
+;;; `helm-ts-mode-syntax-table' before the package loaded, so the
+;;; package's key bindings and syntax table were lost.
 
-;;(setq treesit-extra-load-path '("/usr/local/lib"))
-(treesit-language-available-p 'helm)
-
-(define-derived-mode helm-ts-mode prog-mode "helm-ts"
-  "A mode for helm yaml files."
-  (when (treesit-ready-p 'helm)
-    (treesit-parser-create 'helm)
-    (helm-ts-mode--setup)))
-
-(defun helm-ts-mode--setup ()
-  "Setup treesit for helm-ts mode."
-  (setq-local treesit-font-lock-feature-list
-              '((string)
-		(name)
-		(selector-symbol)))
-  (setq-local treesit-font-lock-settings
-              (apply #'treesit-font-lock-rules
-                     helm-ts-font-lock-rules))
-  (treesit-major-mode-setup))
-
-(defvar helm-ts-font-lock-rules
-  '(
-    :language helm
-    :override t
-    :feature delimiter
-    (["<" ">" "/>" "</"] @font-lock-bracket-face)
-
-    :language helm
-    :override t
-    :feature string
-    ((pair value: (_) @font-lock-string-face)
-     ((string) @font-lock-string-face))
-
-    :language helm
-    :override t
-    :feature name
-    ((pair key: (_) @font-lock-function-name-face))
-
-    ;; TODO the key part of this cannot be selected. Introduce "key" child to select all those?
-    :language helm
-    :override t
-    :feature selector-symbol
-    ((io_k8s_apimachinery_pkg_apis_meta_v1_labelselectorrequirement_key (string) @font-lock-symbol-face))
-    ))
+;; ;;(setq treesit-extra-load-path '("/usr/local/lib"))
+;; (treesit-language-available-p 'helm)
+;;
+;; (define-derived-mode helm-ts-mode prog-mode "helm-ts"
+;;   "A mode for helm yaml files."
+;;   (when (treesit-ready-p 'helm)
+;;     (treesit-parser-create 'helm)
+;;     (helm-ts-mode--setup)))
+;;
+;; (defun helm-ts-mode--setup ()
+;;   "Setup treesit for helm-ts mode."
+;;   (setq-local treesit-font-lock-feature-list
+;;               '((string)
+;; 		(name)
+;; 		(selector-symbol)))
+;;   (setq-local treesit-font-lock-settings
+;;               (apply #'treesit-font-lock-rules
+;;                      helm-ts-font-lock-rules))
+;;   (treesit-major-mode-setup))
+;;
+;; (defvar helm-ts-font-lock-rules
+;;   '(
+;;     :language helm
+;;     :override t
+;;     :feature delimiter
+;;     (["<" ">" "/>" "</"] @font-lock-bracket-face)
+;;
+;;     :language helm
+;;     :override t
+;;     :feature string
+;;     ((pair value: (_) @font-lock-string-face)
+;;      ((string) @font-lock-string-face))
+;;
+;;     :language helm
+;;     :override t
+;;     :feature name
+;;     ((pair key: (_) @font-lock-function-name-face))
+;;
+;;     ;; TODO the key part of this cannot be selected. Introduce "key" child to select all those?
+;;     :language helm
+;;     :override t
+;;     :feature selector-symbol
+;;     ((io_k8s_apimachinery_pkg_apis_meta_v1_labelselectorrequirement_key (string) @font-lock-symbol-face))
+;;     ))
 
 
 ;;;

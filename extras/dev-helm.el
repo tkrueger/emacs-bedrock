@@ -1,4 +1,4 @@
-;;; Extra config: Helm chart template development
+;;; Extra config: Helm chart template development  -*- lexical-binding: t; -*-
 
 ;;; Usage: Append or require this file from init.el.
 
