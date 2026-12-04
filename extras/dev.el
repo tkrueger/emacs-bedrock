@@ -40,7 +40,7 @@
 ;; use binaries installed by asdf and linuxbrew
 (cond
  ((eq system-type 'darwin)
-  (add-to-list 'exec-path "/opt/homebrew/bin"))
+  (message "Running on OSX, trusting include path feature, not extending exec-path"))
  ((eq system-type 'gnu/linux)
   (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin"))
  ((eq system-type 'windows-nt)
