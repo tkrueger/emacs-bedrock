@@ -182,7 +182,7 @@
 
 (use-package smartparens
   :ensure smartparens                       ;; install the packaage
-  :hook ((prog-mode text-mode markdown-mode) . #'turn-on-smartparens-strict-mode)
+  :hook ((prog-mode text-mode markdown-mode) . turn-on-smartparens-strict-mode)
   :config
   (require 'smartparens-config)             ;; load default config
   :bind (("C-<right>" .   'sp-forward-slurp-sexp)
