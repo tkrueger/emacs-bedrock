@@ -43,7 +43,11 @@
   ;; Use C-L to scroll point to middle.
   ;; Use M-n, M-p to scroll view instead of point.
   (setq scroll-conservatively 5)
-  :bind (;; Scroll buffer under the point
+  :bind (;; bind home and end to the line, not the file.
+	 ;; I cannot seem to get used to osx's ways here.
+	 ("<home>" . move-beginning-of-line)
+	 ("<end>"  . move-end-of-line)
+	 ;; Scroll buffer under the point
 	 ;; 'scroll-preserve-screen-position' must be set to a non-nil, non-t value for
 	 ;; these to work as intended.
 	 ("M-p" . scroll-down-line)
